@@ -1,0 +1,128 @@
+/*
+ * tokens.css: l'identità visiva di 5-5-5 in un posto solo, caricata prima di style.css.
+ *
+ * Uno stile adesivo in tutti e due i temi: bordi di 2px e ombra netta, mai sfumata.
+ * I temi hanno la stessa struttura e cambiano solo i colori: chiaro "lime su crema" con bordi e
+ * ombre inchiostro, scuro su grafite con bordi e ombre grigi (--color-edge). I riempimenti lime
+ * hanno il bordo --color-button-edge, che segue --color-edge.
+ * Il lime non fa mai da colore del testo su fondo chiaro (non si legge): lì è solo un
+ * riempimento, con --color-on-accent sopra.
+ *
+ * Il tema si sceglie con data-theme="light|dark" su <html>. Senza attributo vale quello del
+ * sistema (prefers-color-scheme). Contrasti verificati WCAG AA: testo ≥ 4.5:1, bordi dei campi ≥ 3:1.
+ */
+
+:root {
+  --color-bg: #F4F3EF;            /* sfondo pagina, crema */
+  --color-surface: #FFFFFF;       /* card, pannello chat */
+  --color-surface-2: #F4F3EF;     /* bolle del bot, codice, righe di testa */
+  --color-hover: #ECEAE3;         /* fondo al passaggio del mouse */
+  --color-ink: #111214;           /* testo */
+  --color-edge: #111214;          /* bordi e ombre adesive: inchiostro nel chiaro, grigio nello scuro */
+  --color-button-edge: var(--color-edge); /* il bordo dei riempimenti lime */
+  --color-accent: #C6F432;        /* lime: solo riempimenti */
+  --color-accent-hover: #B4E01E;
+  --color-on-accent: #111214;     /* il testo sopra il lime, in tutti e due i temi */
+  --color-muted: #5C5B57;         /* testo secondario, placeholder: 6.1:1 sul crema */
+  --color-line: #DEDCD4;          /* separatori sottili */
+  --color-field: #111214;         /* il bordo dei campi */
+  --color-primary: #111214;       /* icone e link "accesi": nel chiaro inchiostro, nello scuro lime */
+  --color-selected: #C6F432;      /* la voce scelta in un elenco */
+  --color-on-selected: #111214;
+  --color-focus: #111214;
+  --color-bubble-user: #C6F432;   /* la bolla dell'utente: lime in tutti e due i temi */
+  --color-on-bubble-user: #111214;
+
+  --color-danger: #B3261E;
+  --color-danger-hover: #93201A;
+  --color-on-danger: #FFFFFF;
+  --color-danger-soft: #FBEAE8;
+  --color-danger-line: #F2B8B5;
+  --color-info: #1D4ED8;
+  --color-info-soft: #EEF2FB;
+  --color-violet: #6D28D9;
+  --color-violet-soft: #F3EFFB;
+  --color-mask: rgba(17, 18, 20, 0.45);
+
+  /* Lo stile adesivo: bordo pieno e ombra netta, nel colore --color-edge del tema. */
+  --border-strong: 2px solid var(--color-edge);
+  --border-field: 2px solid var(--color-field);
+  --border-button: 2px solid var(--color-button-edge);
+  --shadow-sticker: 6px 6px 0 var(--color-edge);
+  --shadow-sticker-sm: 3px 3px 0 var(--color-edge);
+
+  --radius-control: 12px;         /* input e pulsanti */
+  --radius-bubble: 16px;          /* bolle della chat */
+  --radius-tail: 4px;             /* l'angolo della bolla verso chi parla */
+  --radius-panel: 24px;           /* pannelli e dialog */
+  --radius-sm: 8px;               /* tag, codice, piccole superfici */
+
+  --font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #111214;
+    --color-surface: #1A1B1E;
+    --color-surface-2: #26282C;
+    --color-hover: #26282C;
+    --color-ink: #F4F3EF;
+    --color-edge: #6B6E75;
+    --color-accent: #C6F432;
+    --color-accent-hover: #D4F86A;
+    --color-muted: #A3A39E;
+    --color-line: #2E3035;
+    --color-field: #6B6E75;
+    --color-primary: #C6F432;
+    --color-selected: #C6F432;
+    --color-on-selected: #111214;
+    --color-focus: #C6F432;
+    --color-bubble-user: #C6F432;
+
+    --color-danger: #FF8A80;
+    --color-danger-hover: #FFA79F;
+    --color-on-danger: #111214;
+    --color-danger-soft: rgba(255, 138, 128, 0.12);
+    --color-danger-line: rgba(255, 138, 128, 0.36);
+    --color-info: #93C5FD;
+    --color-info-soft: rgba(147, 197, 253, 0.12);
+    --color-violet: #C4B5FD;
+    --color-violet-soft: rgba(196, 181, 253, 0.12);
+    --color-mask: rgba(0, 0, 0, 0.6);
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #111214;
+  --color-surface: #1A1B1E;
+  --color-surface-2: #26282C;
+  --color-hover: #26282C;
+  --color-ink: #F4F3EF;
+  --color-edge: #6B6E75;
+  --color-accent: #C6F432;
+  --color-accent-hover: #D4F86A;
+  --color-muted: #A3A39E;
+  --color-line: #2E3035;
+  --color-field: #6B6E75;
+  --color-primary: #C6F432;
+  --color-selected: #C6F432;
+  --color-on-selected: #111214;
+  --color-focus: #C6F432;
+  --color-bubble-user: #C6F432;
+
+  --color-danger: #FF8A80;
+  --color-danger-hover: #FFA79F;
+  --color-on-danger: #111214;
+  --color-danger-soft: rgba(255, 138, 128, 0.12);
+  --color-danger-line: rgba(255, 138, 128, 0.36);
+  --color-info: #93C5FD;
+  --color-info-soft: rgba(147, 197, 253, 0.12);
+  --color-violet: #C4B5FD;
+  --color-violet-soft: rgba(196, 181, 253, 0.12);
+  --color-mask: rgba(0, 0, 0, 0.6);
+
+  color-scheme: dark;
+}
